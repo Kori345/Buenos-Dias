@@ -1,0 +1,160 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title></title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+    }
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+    .active {
+      display: flex;
+    }
+    .password-screen {
+      flex-direction: column;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(6, 60px);
+      gap: 10px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .key:hover {
+      background-color: #f48fb1;
+    }
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+    }
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: left;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+    }
+    .notepad h3 {
+      margin-top: 0;
+    }
+
+    .btn-next {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 18px;
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-next:hover {
+      background-color: #f48fb1;
+    }
+  </style>
+</head>
+<body>
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Enter password</h2>
+  <div class="input-display" id="inputDisplay">•••••</div>
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('A')">A</button>
+    <button class="key" onclick="enterDigit('B')">B</button>
+    <button class="key" onclick="enterDigit('C')">C</button>
+    <button class="key" onclick="enterDigit('D')">D</button>
+    <button class="key" onclick="enterDigit('E')">E</button>
+    <button class="key" onclick="enterDigit('F')">F</button>
+    <button class="key" onclick="enterDigit('G')">G</button>
+    <button class="key" onclick="enterDigit('H')">H</button>
+    <button class="key" onclick="enterDigit('I')">I</button>
+    <button class="key" onclick="enterDigit('J')">J</button>
+    <button class="key" onclick="enterDigit('K')">K</button>
+    <button class="key" onclick="enterDigit('L')">L</button>
+    <button class="key" onclick="enterDigit('M')">M</button>
+    <button class="key" onclick="enterDigit('N')">N</button>
+    <button class="key" onclick="enterDigit('O')">O</button>
+    <button class="key" onclick="enterDigit('P')">P</button>
+    <button class="key" onclick="enterDigit('Q')">Q</button>
+    <button class="key" onclick="enterDigit('R')">R</button>
+    <button class="key" onclick="enterDigit('S')">S</button>
+    <button class="key" onclick="enterDigit('T')">T</button>
+    <button class="key" onclick="enterDigit('U')">U</button>
+    <button class="key" onclick="enterDigit('V')">V</button>
+    <button class="key" onclick="enterDigit('W')">W</button>
+    <button class="key" onclick="enterDigit('X')">X</button>
+    <button class="key" onclick="enterDigit('Y')">Y</button>
+    <button class="key" onclick="enterDigit('Z')">Z</button>
+    <div></div>
+  </div>
+</div>
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 07 Septiembre 2025 </h3>
+    <h4>Kevin Alonso Martinez</h4>
+    <p>
+      Ya estas viejo, llegaste a los 20, jajaja ya sos un adulto, cada dia mas viejo y canoso. Bueno, ya mejor me pono modo serio.
+    </p>
+    <p>
+      Quiero que sepa que desde que lo conocí algo me dijo que eras especial, y con el tiempo me di cuenta de que eso era verdad. 
+      Sin duda alguna no he conocido a alguien tan increíble como tú, tan fuerte, amable y de cierta manera maduro?
+    </p>
+    <p>
+      No se como poner en palabras todo lo pienso de usted, pero si tuviera que mencionar a una de las personas que quiero 
+      y admiro seria usted. Se que soy una persona que sobrepiensa demasiado y que aveces no se como expresar lo que siento,
+      pero quiero que sepa que lo quiero mucho y que siempre voy a estar para usted, en las buenas y en las malas, de cualquier
+        manera que me necesite. Yo jamas lo voy a dejar solo. Lo quiero mucho y lo lamento por cada vez que no he sabido demostrarle
+        lo mucho que lo quiero y todas mis cagadas uwu.
+    </p>
+    <p>
+      Con amor, Gaby. ♡
+    </p>
+     <button class="btn-next" onclick="window.location.href='cakebirthday.html'">Siguiente →</button>
+  </div>
+</div>
+<script>
+  const correctPassword = 'FRESA';
+  let input = '';
+  function enterDigit(digit) {
+    if (input.length < 5) {
+      input += digit;
+    }
+    const display = document.getElementById('inputDisplay');
+    display.textContent = input.padEnd(5, '•');
+    if (input.length === 5) {
+      if (input === correctPassword) {
+        document.getElementById('passwordScreen').classList.remove('active');
+        document.getElementById('notepadScreen').classList.add('active');
+      } else {
+        alert('Pista: Es la fruta que me representa 🍓(si no adivina suicidio, bromis)');
+        input = '';
+        display.textContent = '••••';
+      }
+    }
+  }
+</script>
+</body>
